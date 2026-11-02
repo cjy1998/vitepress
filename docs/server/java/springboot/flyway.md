@@ -1,5 +1,5 @@
 ---
-lastUpdated: 2026-09-29
+lastUpdated: 2026-11-02
 outline: deep
 ---
 
@@ -62,7 +62,9 @@ flyway_schema_history
 
 ### 1. 添加依赖
 
-Spring Boot 3.x 常用 Maven 配置：
+不同 Spring Boot 大版本的依赖要求不同，这是接入时第一个容易踩的坑。
+
+**Spring Boot 3.x**：添加 Flyway 核心库和对应数据库模块：
 
 ```xml
 <dependency>
@@ -71,7 +73,26 @@ Spring Boot 3.x 常用 Maven 配置：
 </dependency>
 ```
 
-部分数据库还需要对应的 Flyway 数据库模块。例如 MySQL：
+**Spring Boot 4.x**：必须使用 Boot 提供的 Starter：
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-flyway</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.flywaydb</groupId>
+    <artifactId>flyway-mysql</artifactId>
+</dependency>
+```
+
+原因：Spring Boot 4 把自动配置按技术栈拆分成了独立模块，Flyway 的 `FlywayAutoConfiguration` 不再位于 `spring-boot-autoconfigure`，而是移到了 `spring-boot-flyway` 模块，并由 `spring-boot-starter-flyway` 引入。
+
+> 在 Boot 4 中只添加 `flyway-core`，应用能正常启动、不报任何错，但迁移一条都不会执行，日志里也不会出现任何 Flyway 内容。它不会提示“缺少 starter”。这是最容易被误判为“配置写错了”的接入故障。
+
+`spring-boot-starter-flyway` 会传递引入 `flyway-core`，不需要再重复声明。版本由 Spring Boot BOM 管理，不要手写版本号。
+
+数据库方言模块仍需单独添加。例如 MySQL：
 
 ```xml
 <dependency>
@@ -89,13 +110,11 @@ PostgreSQL：
 </dependency>
 ```
 
-如果项目使用 Spring Boot 依赖管理，一般不要单独指定 Flyway 版本，由 Spring Boot BOM 管理兼容版本。Spring Boot 4 提供 Flyway Starter 时，可以根据当前 Boot 版本的官方依赖说明使用 Starter。
-
-Gradle 示例：
+Gradle 示例（Spring Boot 4）：
 
 ```groovy
 dependencies {
-    implementation "org.flywaydb:flyway-core"
+    implementation "org.springframework.boot:spring-boot-starter-flyway"
     implementation "org.flywaydb:flyway-mysql"
 }
 ```
@@ -958,6 +977,24 @@ src/test/resources/db/migration
 
 优先恢复迁移文件，不要直接修复历史表。
 
+### 应用启动正常但完全没有 Flyway 日志
+
+现象：
+
+- `pom.xml` 里有 `flyway-core`，`application.yml` 也写了 `spring.flyway.*`；
+- 启动不报错，Tomcat 正常监听，但日志里搜不到任何 `Flyway` 字样；
+- 数据库里既没有新表，也没有 `flyway_schema_history`。
+
+原因：Flyway 的自动配置没有被加载，配置项没有任何 Bean 去读取。最常见的是 Spring Boot 4 项目只添加了 `flyway-core`，缺少 `spring-boot-starter-flyway`。
+
+排查顺序：
+
+1. 在启动日志中搜索 `Flyway`，结果为 0 行时优先怀疑自动配置缺失，而不是脚本或路径问题；
+2. 检查启动 classpath 或执行 `mvn dependency:tree`，确认存在 `spring-boot-flyway` / `spring-boot-starter-flyway`；
+3. 确认项目使用的 Boot 大版本：3.x 用 `flyway-core` 即可被 `spring-boot-autoconfigure` 装配，4.x 必须用 starter。
+
+处理：按当前 Boot 版本换成对应依赖后重启，日志应出现基线化和迁移记录。不要用“打开 SQL 日志”“加 `logging.level.org.flywaydb=debug`”来排查这一类问题——自动配置没加载时，日志级别再高也不会有输出。
+
 ### 文件存在但没有被识别
 
 检查：
@@ -1127,7 +1164,7 @@ Flyway 能确保迁移**按规则执行且有记录**，但 SQL 是否安全、�
 
 对于一般 Spring Boot + MySQL 项目：
 
-1. 引入 `flyway-core` 和 `flyway-mysql`；
+1. 引入 Flyway 依赖（Boot 3：`flyway-core` + `flyway-mysql`；Boot 4：`spring-boot-starter-flyway` + `flyway-mysql`）；
 2. 迁移统一放在 `src/main/resources/db/migration`；
 3. 使用时间戳版本号；
 4. 开启命名和迁移校验；
@@ -1167,6 +1204,161 @@ spring:
     hibernate:
       ddl-auto: validate
 ```
+
+## 十七、实战：给已有数据库的项目接入 Flyway（Spring Boot 4 + MySQL）
+
+前面的章节假设数据库由 Flyway 从零建起。实际项目更常见的是反过来的情况：数据库已经手工建好并且有数据，现在才要把后续变更纳入版本管理。这一节的流程和坑都来自一个真实项目。
+
+### 1. 场景
+
+- 项目使用 Spring Boot 4 + MySQL，连接串已经指向 schema `project`；
+- `task` 表是手工建的，表里有历史数据；
+- 本轮要新增 `project` 表，并给 `task` 增加关联列；
+- 需求方不希望清洗或重建现有数据。
+
+目标：让老库结构马上进入版本管理，之后所有变更只通过 `V<n>__*.sql` 落地。
+
+### 2. 第一步：确认自动配置生效
+
+Boot 4 必须先引入 `spring-boot-starter-flyway`，否则一切配置都是空转（原因见[添加依赖](#_1-添加依赖)和[启动成功但完全没有 Flyway 日志](#应用启动正常但完全没有-flyway-日志)）。
+
+判断标准很简单：启动后数据库里出现 `flyway_schema_history`，日志里有 `Flyway Community Edition`。两者都没有，就先回去查依赖，不要怀疑脚本。
+
+### 3. 第二步：把“现状”写成 V1
+
+V1 不是“想要的结构”，而是“现在数据库的真实结构”：
+
+```sql
+-- V1__init.sql
+CREATE TABLE project.task (
+    id BIGINT AUTO_INCREMENT NOT NULL,
+    title VARCHAR(64) NOT NULL,
+    remark VARCHAR(255) NULL,
+    status TINYINT DEFAULT 0 NOT NULL COMMENT '0 待办 1 进行中 2 已完成',
+    priority TINYINT DEFAULT 0 NOT NULL COMMENT '0 普通 1 重要 2 紧急',
+    create_at DATETIME NOT NULL,
+    update_at DATETIME NOT NULL,
+    delete_at DATETIME NULL,
+    CONSTRAINT task_pk PRIMARY KEY (id)
+)
+ENGINE = InnoDB
+DEFAULT CHARSET = utf8mb4
+COLLATE = utf8mb4_0900_ai_ci;
+```
+
+要点：
+
+- 列名、类型、可空、默认值、字符集和索引尽量与线上一致，最好直接从数据库导出 DDL 再整理；
+- 这份脚本在老库上会被基线跳过，但在**空库**上会完整执行，因此必须能独立跑通；
+- 字段注释也建议写进去，它们同样是结构的一部分。
+
+### 4. 第三步：配置一次性基线
+
+```yaml
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    clean-disabled: true
+    baseline-on-migrate: true   # 仅用于首次接管
+    baseline-version: 1
+    out-of-order: false
+```
+
+`baseline-on-migrate: true` 与 `baseline-version: 1` 的组合表达的是：“V1 描述的就是现有库，不要执行它，从 V2 开始接管。”
+
+三种环境下的实际行为：
+
+| 目标库状态 | Flyway 行为 |
+| --- | --- |
+| 空库 | 直接执行 V1、V2…… |
+| 老库（有表、无历史表） | 写入 `BASELINE` 记录（版本 1），只执行 V2 及以后 |
+| 已接管的库（有历史表） | 校验通过后执行待迁移 |
+
+历史表默认建在连接串的默认 schema 下（本例为 `project.flyway_schema_history`），不需要额外配置 `schemas`。只有需要管理多个 schema 或历史表位置特殊时才需要设置。
+
+> 空库演练前要先保证 schema 存在：JDBC 连接必须在 Flyway 启动之前就能连上目标库。
+
+### 5. 第四步：启动并核对
+
+启动日志的关键行：
+
+```text
+Flyway Community Edition ...
+Creating Schema History table `project`.`flyway_schema_history` with baseline ...
+Migrating schema `project` to version "2 - create project table"
+Successfully applied 1 migration to schema `project`
+```
+
+`with baseline` 字样说明走的是接管流程，不是从 V1 全新执行。
+
+接管后核对三件事：
+
+1. 新表已创建，且结构与迁移脚本一致；
+2. 历史表中有两条记录：`type = BASELINE / version = 1`，`type = SQL / version = 2`，且 `success = 1`；
+3. 老数据没有变化：接入前后的行数和抽样内容一致。
+
+老库接管成功后，建议把 `baseline-on-migrate` 改回 `false`，让后续“连错库”能直接报错。单机学习项目如果只有一个库，保留 `true` 也不会出问题，但要清楚这层保护被关掉了。
+
+### 6. 四个高频坑
+
+#### 坑 1：新迁移还没跑，就先手工执行了脚本里的 DDL
+
+常见经过：写完 V2 后顺手在数据库客户端执行了一遍建表语句，然后才想起来配置 Flyway。
+
+结果：启动时 Flyway 执行 V2，报 `Table 'project' already exists`，启动失败，历史表里留下一条 `success = 0` 的记录。
+
+处理分两种情况：
+
+- **表是空的、可以重建**：直接删掉手工表，让 Flyway 按脚本重建。迁移文件成为唯一事实来源，最干净；
+- **表里已经有数据**：不要删表。把实际结构并入 V1 基线，并把后续脚本重新编号，手工表对应的 DDL 不再出现在任何迁移中。
+
+不推荐把脚本改成 `CREATE TABLE IF NOT EXISTS` 来“兼容”：这样能启动，但这次变更实际上不会被执行，结构漂移被掩盖，之后改动列的脚本同样不会生效。
+
+> 判断窗口：只要 `flyway_schema_history` 里还没有该版本的记录，脚本就还可以改；一旦记录落库，就只能新增更高版本。
+
+#### 坑 2：Boot 4 只加了 `flyway-core`
+
+见[启动成功但完全没有 Flyway 日志](#应用启动正常但完全没有-flyway-日志)。这个坑的危险之处在于“什么都不发生”，很容易让人去改 `locations`、改文件名、反复重启，却始终怀疑错方向。
+
+#### 坑 3：接管后又去改 V1
+
+老库的 V1 只承担“声明现状”的职责，它不会被执行。修改它只会让 checksum 与历史记录不一致，下次启动直接 `Validate failed`。结构有变化就新增 V3、V4，不要回头动基线脚本。
+
+#### 坑 4：schema 限定名写法不统一
+
+同一个目录里一个脚本写 `project.task`，另一个写裸 `` `project` ``。因为默认 schema 来自连接串，两种写法都能跑，但一旦换成多 schema 项目或换库执行，裸表名就会指向错误位置。
+
+统一一种风格即可；跨 schema 操作时坚持写全限定名。
+
+### 7. 接管后的第一次结构变更
+
+老库接入完成、`project` 表也建好后，后续变更就是标准流程。例如给任务表增加归属项目，并支持按项目过滤：
+
+```sql
+-- V3__add_task_project_id.sql
+ALTER TABLE project.task
+    ADD COLUMN project_id BIGINT NULL,
+    ADD INDEX idx_task_project_id (project_id);
+```
+
+几个设计点：
+
+- `NULL` 表示“未分类”，历史任务不需要回填数据；
+- 不建外键，项目与任务在应用层校验（阿里巴巴 Java 规范要求业务表不使用外键与级联）；
+- 过滤字段必须有索引，否则按项目筛选会退化成全表扫描。
+
+### 8. 接管验收清单
+
+- [ ] Boot 4 使用 `spring-boot-starter-flyway`，而不是裸 `flyway-core`；
+- [ ] V1 与线上真实结构一致（含索引、字符集、注释）；
+- [ ] 启动日志出现 `with baseline` 和迁移记录；
+- [ ] `flyway_schema_history` 位于预期 schema；
+- [ ] 老数据行数与抽样内容未变；
+- [ ] 空库能从 V1 全量跑通；
+- [ ] 接管完成后评估是否关闭 `baseline-on-migrate`；
+- [ ] 之后的结构变化全部以新增版本文件的形式提交。
 
 ## 参考资料
 
