@@ -270,6 +270,12 @@ export default defineConfig({
             { text: "HttpClient", link: "/server/java/springboot/httpclient.md" },
           ],
         },
+        {
+          text: "定时任务",
+          items: [
+            { text: "Spring Task", link: "/server/java/springboot/task.md" },
+          ],
+        },
       ],
       "/server/java/springcloud/": [
         {
