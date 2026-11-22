@@ -230,7 +230,49 @@ List<String> values = redis.opsForValue().multiGet(List.of("k1", "k2"));
 
 如果只是给查询结果加缓存，用 Spring Cache 比手写 `opsForValue()` 清爽得多。
 
-**第一步**：开启缓存（加在启动类或配置类上）。
+**第一步**：添加 Maven 依赖。
+
+Spring Cache 的注解与抽象在 `spring-context` / `spring-context-support` 中，Boot 项目用 `spring-boot-starter-cache` 一把引入；缓存要落到 Redis，还需要 `spring-boot-starter-data-redis`（第二节已加过，不必重复声明）。
+
+```xml
+<!-- Spring Cache：注解 + Cache / CacheManager 抽象 + 缓存自动配置 -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-cache</artifactId>
+</dependency>
+
+<!-- 缓存后端：Redis，提供连接工厂与 RedisCacheManager 支持（第二节已引入） -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-redis</artifactId>
+</dependency>
+```
+
+> 版本由 Spring Boot 的 parent / BOM 统一管理，**不要写 `<version>`**。严格来说 `starter-cache` 不是必需——只要 classpath 有 `spring-context-support` 且容器里存在 `RedisConnectionFactory`，Boot 的 `CacheAutoConfiguration` 就能推断出 Redis 缓存。但显式声明能表达意图，也避免依赖被误删后静默退化成本地内存缓存，推荐保留。
+
+只想用本地缓存时，把后端换成 Caffeine，多一个依赖即可：
+
+```xml
+<dependency>
+    <groupId>com.github.ben-manes.caffeine</groupId>
+    <artifactId>caffeine</artifactId>
+</dependency>
+```
+
+```yaml
+spring:
+  cache:
+    type: caffeine                  # 有多个实现在 classpath 时显式指定，别依赖自动推断
+    cache-names: user, dict          # 预创建缓存区
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=600s
+```
+
+> ⚠️ 一旦像下面第三步那样自己用 `@Bean` 声明了 `RedisCacheManager`，Boot 的 `CacheAutoConfiguration` 会因 `@ConditionalOnMissingBean(CacheManager.class)` 整体退让，`spring.cache.*` 里的 TTL、前缀等配置**不再生效**，一切以 Java 配置为准。两种写法别混着配。
+
+另外，Boot 只负责准备 `CacheManager`，**不会自动开启注解缓存**，`@EnableCaching` 必须显式加。
+
+**第二步**：开启缓存（加在启动类或配置类上）。
 
 ```java
 @EnableCaching
@@ -238,7 +280,7 @@ List<String> values = redis.opsForValue().multiGet(List.of("k1", "k2"));
 public class Application { }
 ```
 
-**第二步**：配置 `RedisCacheManager`，控制 TTL 和序列化方式。
+**第三步**：配置 `RedisCacheManager`，控制 TTL 和序列化方式。
 
 ```java
 package com.cjy.config;
@@ -285,7 +327,7 @@ public class CacheConfig {
 }
 ```
 
-**第三步**：在业务方法上加注解。
+**第四步**：在业务方法上加注解。
 
 ```java
 @Service
@@ -325,6 +367,99 @@ public class UserServiceImpl implements UserService {
 | `@CachePut` | 一定执行方法，结果写入缓存 | 更新 |
 | `@CacheEvict` | 删除缓存（可 `allEntries` 清空） | 删除 |
 | `@Caching` | 组合多个注解 | 复杂场景 |
+
+### 6.1 Spring Cache 抽象了什么
+
+Spring Cache **不是某个缓存产品，而是一层抽象**：业务代码只写注解，真正的读写交给两个接口。
+
+| 接口 | 职责 |
+| ---- | ---- |
+| `Cache` | 单个缓存区的 `get` / `put` / `evict` / `clear` |
+| `CacheManager` | 按名字创建、管理一组 `Cache` |
+
+`@EnableCaching` 注册基础设施 → Spring AOP 用 `CacheInterceptor` 代理带注解的方法 → 调用前后由 `CacheManager` 读写缓存。因此换实现只改配置和依赖，注解一行都不用动：
+
+| 实现 | 依赖（见本节第一步） | `spring.cache.type` | 适用场景 |
+| ---- | ---- | ---- | ---- |
+| `ConcurrentMapCacheManager` | `starter-cache` | `simple` | 单测、本地演示；**进程内、重启即丢** |
+| `CaffeineCacheManager` | `starter-cache` + `caffeine` | `caffeine` | 单机高性能本地缓存，支持容量与过期策略 |
+| `RedisCacheManager` | `starter-cache` + `starter-data-redis` | `redis` | 多实例共享、数据量大、需要持久化 |
+
+> 只引入 `spring-boot-starter-cache` 且未声明任何 `CacheManager` 时，Boot 会退回到 `ConcurrentMapCacheManager`（本地内存）。开发时注解"看起来生效了"，一上线多实例部署才发现各节点缓存互不相通——这是最常见的错觉来源。
+
+**和手写 `RedisTemplate` 怎么选**：
+
+| | Spring Cache | `StringRedisTemplate` 手写 |
+| --- | --- | --- |
+| 代码量 | 一个注解 | 查缓存 → 判空 → 查库 → 写回，每个方法都要写 |
+| 侵入性 | 低，换实现不改业务代码 | 高，Redis API 散落在业务里 |
+| 控制力 | 受注解能力限制 | 完全自由：逻辑过期、批量、Lua、多级缓存 |
+| 适合 | 简单的「按 key 查结果」 | 复杂缓存策略、计数器、锁、排行榜 |
+
+一句话：**先上 Spring Cache，遇到注解表达不了的需求再局部换成手写**。
+
+### 6.2 注解与属性速查
+
+| 注解 | 方法是否执行 | 关键点 |
+| ---- | ---- | ---- |
+| `@Cacheable` | 命中则**不执行** | 查询主力：先查缓存，未命中才执行方法并回填 |
+| `@CachePut` | **一定执行** | 更新场景：用返回值覆盖缓存；返回值必须是完整对象，不能是 `void` 或半截字段 |
+| `@CacheEvict` | 一定执行 | 删除场景：默认方法成功后删除，`allEntries = true` 清空整个缓存区 |
+| `@Caching` | —— | 组合多个 cacheable / put / evict |
+| `@CacheConfig` | —— | 类级别统一 `cacheNames`、`keyGenerator` |
+
+常用属性：
+
+- `value` / `cacheNames`：**缓存分区名**（对应 Redis key 前缀），不是具体的键。
+- `key`：分区内的键，SpEL 表达式，见 6.3。
+- `condition`：方法**执行前**判断，为 true 才走缓存逻辑，如 `condition = "#id > 0"`。
+- `unless`：方法**执行后**判断，为 true 则不写缓存，如 `unless = "#result == null"`。
+- `beforeInvocation`（仅 `@CacheEvict`）：true 表示先删缓存再执行方法，方法抛异常也不会留下脏数据。
+- `sync`（仅 `@Cacheable`）：同一 key 并发未命中时只让一个线程回源。**限制**：`sync = true` 不能与 `unless` 同时使用，且它只是单 JVM 内的本地锁，多实例仍要靠分布式锁。
+
+`@Cacheable` 的一次调用顺序：生成 key → 查 `Cache` → 命中直接返回；未命中执行方法 → 用 `unless` 判断是否写回 → 返回结果。
+
+### 6.3 key 是怎么算出来的
+
+不写 `key` 时走默认 `SimpleKeyGenerator`：无参 → `SimpleKey.EMPTY`；单参 → 该参数本身；多参 → `SimpleKey(p1, p2, ...)`。默认策略可读性差、易冲突，**生产里一律显式写 key**。
+
+```java
+@Cacheable(value = "user", key = "#id")                          // 按参数名（需 -parameters 编译参数）
+@Cacheable(value = "user", key = "#p0")                           // 按参数下标，最稳
+@Cacheable(value = "user", key = "#user.id")                       // 取对象属性
+@Cacheable(value = "user", key = "#root.methodName + ':' + #id")   // 方法名参与，避免同参不同方法撞车
+@Cacheable(value = "user", key = "#id", unless = "#result == null") // 不缓存空值
+```
+
+SpEL 可用：`#pN` / `#aN`（参数下标）、`#参数名`、`#root.method` / `#root.targetClass` / `#root.args`、`#result`（`unless` 与 `@CachePut` 的 key 中可用）。
+
+落到 Redis 的实际 key 形如 `user::1001`（默认前缀 `cacheName + "::"`）；上文配置里自定义了 `computePrefixWith(name -> "cache:" + name + ":")`，则变成 `cache:user:1001`。**它和手写 `opsForValue().set("user:1", ...)` 的命名空间并不互通**，两套方式混用时不要指望互相命中。另外 `@CachePut` 与 `@Cacheable` 的 `value` + `key` 必须完全一致，否则「更新了缓存」却永远命中不到。
+
+### 6.4 注解失效排查
+
+因为本质是 AOP 代理，Spring AOP 的限制全都会继承下来：
+
+| 现象 | 根因 | 修法 |
+| ---- | ---- | ---- |
+| 加了注解完全不走缓存 | 同类内部方法互调（`this.xxx()`）绕过代理 | 拆到另一个 Bean，或注入自身代理 |
+| 同上 | 对象是自己 `new` 的，不在 Spring 容器里 | 交给容器管理 |
+| 同上 | 方法非 `public` / `final` / 类为 `final` | 改成可被代理的 public 方法 |
+| 和 `@Transactional` 一起用时行为诡异 | 多个 Advice 的执行顺序 | 明确 `@Order`，或把缓存与事务拆到不同层 |
+| 缓存里出现一堆 null | 默认允许缓存空值（`unless` 未设 / 未 `disableCachingNullValues()`） | 加 `unless = "#result == null"`，并配合防穿透策略 |
+| 取出来类型转换异常 | 缓存对象不可序列化，或 `@class` 里是旧类名 | 缓存用 DTO，避免直接缓存实体类 |
+
+### 6.5 三大经典问题的对应手段
+
+| 问题 | 含义 | Spring Cache 里的做法 |
+| ---- | ---- | ---- |
+| 穿透 | 查一个根本不存在的 key，每次都打到 DB | `unless = "#result == null"` 只是拒绝写空值，仍要配合短 TTL 空对象缓存、参数校验或布隆过滤器 |
+| 击穿 | 单个热点 key 过期瞬间大量请求回源 | `@Cacheable(sync = true)` 解决单 JVM 内并发；多实例需分布式锁，或热点 key 逻辑过期 / 永不过期 |
+| 雪崩 | 大量 key 同时失效，DB 被压垮 | 不同 `cacheNames` 配不同 TTL，并给过期时间加随机抖动（参考第六节的 `configs` 写法） |
+| 一致性 | 缓存与 DB 数据对不上 | 采用 Cache Aside：**先更新数据库，再删缓存**（用 `@CacheEvict`）；要求更高时用延迟双删或订阅 binlog |
+
+### 6.6 小结
+
+三层记住就够了：**注解是入口（`@EnableCaching` + 四个注解）→ `CacheManager` 决定实现与 TTL/序列化 → 底层才是 Redis / Caffeine**。排查问题时按「代理有没有生效 → key 算得对不对 → CacheManager 是不是预期那个 → 缓存与 DB 的写入顺序」这个顺序走，基本能覆盖绝大多数线上问题。
 
 ## 七、分布式锁
 

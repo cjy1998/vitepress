@@ -1,3 +1,129 @@
+## SQL 分类
+
+| 分类 | 全称 | 说明 |
+|------|------|------|
+| DDL | Data Definition Language | 数据定义语言，用来定义数据库对象（数据库、表、字段） |
+| DML | Data Manipulation Language | 数据操作语言，用来对数据库表中的数据进行增删改 |
+| DQL | Data Query Language | 数据查询语言，用来查询数据库中表的记录 |
+| DCL | Data Control Language | 数据控制语言，用来创建数据库用户、控制数据库的访问权限 |
+
+对应到具体语句：
+
+| 分类 | 常见语句 | 作用对象 |
+|------|----------|----------|
+| DDL | `CREATE` / `ALTER` / `DROP` / `TRUNCATE` | 结构（库、表、字段、索引） |
+| DML | `INSERT` / `UPDATE` / `DELETE` | 表中的数据行 |
+| DQL | `SELECT` | 表中的数据行（只读） |
+| DCL | `CREATE USER` / `GRANT` / `REVOKE` | 用户与权限 |
+
+四类语句速览：
+
+```sql
+-- DDL：定义结构
+CREATE TABLE emp (id INT PRIMARY KEY, name VARCHAR(20));
+ALTER TABLE emp ADD COLUMN salary INT;
+
+-- DML：增删改数据
+INSERT INTO emp (id, name) VALUES (1, '张三');
+UPDATE emp SET salary = 8000 WHERE id = 1;
+DELETE FROM emp WHERE id = 1;
+
+-- DQL：查询数据
+SELECT * FROM emp WHERE salary > 5000;
+
+-- DCL：用户与权限
+CREATE USER 'dev'@'%' IDENTIFIED BY 'pwd';
+GRANT SELECT ON db.* TO 'dev'@'%';
+```
+
+### DDL 常用语句示例
+
+DDL 操作的是**结构**而不是数据行。下面以 `company` 库的 `dept` / `emp` 两张表为例，按「库 → 建表 → 改字段/表 → 索引约束 → 删除」串一遍。
+
+**1. 数据库**
+
+```sql
+CREATE DATABASE IF NOT EXISTS company
+  DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_unicode_ci;
+
+SHOW DATABASES;                    -- 列出所有库
+SHOW CREATE DATABASE company;      -- 查看建库语句（字符集、排序规则）
+USE company;                       -- 切换当前库
+
+ALTER DATABASE company CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;  -- MySQL 8.0 可用 utf8mb4_0900_ai_ci
+
+-- 危险：删库会连带删除其中所有表，不可回滚。此处仅演示语法，别在下面建表前执行
+-- DROP DATABASE IF EXISTS company;
+```
+
+**2. 建表：列类型、约束、默认值、注释**
+
+```sql
+CREATE TABLE IF NOT EXISTS dept (
+  id   INT UNSIGNED PRIMARY KEY AUTO_INCREMENT COMMENT '部门ID',
+  name VARCHAR(50) NOT NULL UNIQUE COMMENT '部门名称'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='部门表';
+
+CREATE TABLE IF NOT EXISTS emp (
+  id         INT UNSIGNED  PRIMARY KEY AUTO_INCREMENT  COMMENT '员工ID',
+  name       VARCHAR(20)   NOT NULL                    COMMENT '姓名',
+  salary     DECIMAL(10,2) NOT NULL DEFAULT 0.00       COMMENT '薪资',
+  dept_id    INT UNSIGNED                             COMMENT '部门ID',
+  created_at DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  CONSTRAINT fk_emp_dept FOREIGN KEY (dept_id) REFERENCES dept(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='员工表';
+
+SHOW TABLES;
+DESC emp;                  -- 等价 SHOW COLUMNS FROM emp
+SHOW CREATE TABLE emp;     -- 完整建表语句：引擎、字符集、被引擎改写过的约束名
+```
+
+**3. 改字段 / 改表**
+
+```sql
+ALTER TABLE emp ADD COLUMN phone  VARCHAR(20) DEFAULT NULL COMMENT '手机号' AFTER name;
+ALTER TABLE emp ADD COLUMN status TINYINT NOT NULL DEFAULT 1 FIRST;  -- 放到第一列
+
+ALTER TABLE emp MODIFY COLUMN salary DECIMAL(12,2) NOT NULL DEFAULT 0.00;  -- 只改类型/属性
+ALTER TABLE emp CHANGE COLUMN phone mobile VARCHAR(30);                    -- 可同时改列名
+
+ALTER TABLE emp DROP COLUMN status;
+ALTER TABLE emp RENAME TO employee;        -- 等价 RENAME TABLE emp TO employee
+ALTER TABLE employee ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+ALTER TABLE employee AUTO_INCREMENT = 1000;
+```
+
+**4. 索引与约束**
+
+```sql
+CREATE INDEX idx_emp_name ON employee(name);                     -- 普通索引
+ALTER TABLE employee ADD UNIQUE KEY uk_mobile (mobile);          -- 唯一索引
+ALTER TABLE employee ADD INDEX idx_dept_salary (dept_id, salary); -- 联合索引
+
+SHOW INDEX FROM employee;
+DROP INDEX idx_emp_name ON employee;                 -- 等价 ALTER TABLE employee DROP INDEX idx_emp_name
+ALTER TABLE employee DROP FOREIGN KEY fk_emp_dept;
+ALTER TABLE employee DROP PRIMARY KEY;              -- 主键列带 AUTO_INCREMENT 时须先 MODIFY 去掉自增
+```
+
+**5. 清空 / 删除**
+
+```sql
+TRUNCATE TABLE employee;   -- DDL：重建表、重置自增、隐式提交，不能回滚
+DROP TABLE IF EXISTS employee;  -- 先删引用别人的子表
+DROP TABLE IF EXISTS dept;      -- 再删被引用的父表
+```
+
+> 补充与易混淆点：
+>
+> - **分类口径**：很多教材只分 DDL / DML / DCL 三类，把 `SELECT`（DQL）归到 DML；此外还有图中未列的 **TCL**（`START TRANSACTION` / `COMMIT` / `ROLLBACK`）负责事务控制。
+> - **`MODIFY` vs `CHANGE`**：`MODIFY` 只改类型/属性，`CHANGE` 能同时改列名，但必须写「旧名 + 新名」两个列名。
+> - **DDL 隐式提交**：`TRUNCATE` / `DROP` / 大部分 `ALTER` 会隐式提交当前事务，之后无法 `ROLLBACK`；要可回滚地清空数据用 DML 的 `DELETE`，但它不会重置自增值。
+> - **大表变更**：线上 `ALTER` 可能锁表并耗时很长，MySQL 8.0 部分操作支持 `ALGORITHM=INPLACE`；执行前先用 `SHOW CREATE TABLE` 确认现状。
+
+**记忆点**：DDL 管「结构」、DML 管「数据」、DQL 只「读」、DCL 管「谁能做什么」。
+
 ## 多表查询
 
 - **连接查询**：基于表间关联关系进行数据合并
