@@ -76,6 +76,7 @@ export default defineConfig({
             text: "java",
             items: [
               { text: "基础", link: "/server/java/base/reflection.md" },
+              { text: "Maven", link: "/server/java/base/Maven.md" },
               { text: "springboot", link: "/server/java/springboot/base.md" },
               { text: "springcloud", link: "/server/java/springcloud/base.md" },
             ],
