@@ -1,12 +1,11 @@
 name: Deploy
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+  # 已停用：Hugo 部署工作流接管 main 分支。
+  # 本文件仅保留作历史参考，取消注释会与 Hugo 争用 github-pages 环境。
+  # push:
+  #   branches: ["main"]
+  # workflow_dispatch:
 
 jobs:
   deploy:

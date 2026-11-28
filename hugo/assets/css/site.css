@@ -1,0 +1,131 @@
+.author-intro {
+  column-gap: 1.6rem;
+  margin-block-end: 2.5rem;
+}
+
+.author-avatar {
+  inline-size: 5.75rem;
+  block-size: 5.75rem;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 12px 32px rgb(80 35 20 / 12%);
+}
+
+.author-name {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+
+.author-bio {
+  margin-block-start: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: 1.08rem;
+}
+
+.author-intro .social-links {
+  margin-block-start: 1.15rem;
+}
+
+.article-header > .article-tags {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block: 0.75rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.article-header > .article-tags li {
+  margin: 0;
+}
+
+.article-header > .article-tags a {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  text-decoration: none;
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .article-header > .article-tags a:hover {
+    background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  }
+}
+
+@container page (inline-size >= 40rem) {
+  .author-intro {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .author-intro .social-links {
+    grid-column: 2;
+    margin-block-start: 0.55rem;
+    margin-inline-start: 0;
+  }
+}
+
+.toc-title {
+  padding-inline-start: var(--space-3);
+}
+
+.toc-list a {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.toc-list .toc-list {
+  display: none;
+}
+
+.site-name.has-wordmark .site-wordmark {
+  block-size: 2.1rem;
+}
+
+.site-wordmark path {
+  fill: currentColor;
+  transition: fill 320ms var(--ease-out, ease-out);
+}
+
+.site-wordmark :is(linearGradient, lineargradient) stop:first-child,
+.site-wordmark :is(linearGradient, lineargradient) stop:nth-child(2) {
+  stop-color: var(--color-heading);
+}
+
+.site-wordmark :is(linearGradient, lineargradient) stop:nth-child(3),
+.site-wordmark :is(linearGradient, lineargradient) stop:last-child {
+  stop-color: var(--color-heading);
+}
+
+.site-name:is(:hover, :focus-visible) .site-wordmark path,
+.footer-name:is(:hover, :focus-visible) .site-wordmark path {
+  animation: none;
+  fill: url(#dts-ink);
+}
+
+.site-name:is(:hover, :focus-visible) .site-wordmark :is(linearGradient, lineargradient) stop:first-child,
+.footer-name:is(:hover, :focus-visible) .site-wordmark :is(linearGradient, lineargradient) stop:first-child {
+  stop-color: #7c2d12;
+}
+
+.site-name:is(:hover, :focus-visible) .site-wordmark :is(linearGradient, lineargradient) stop:nth-child(2),
+.footer-name:is(:hover, :focus-visible) .site-wordmark :is(linearGradient, lineargradient) stop:nth-child(2) {
+  stop-color: #c96b38;
+}
+
+.site-name:is(:hover, :focus-visible) .site-wordmark :is(linearGradient, lineargradient) stop:nth-child(3),
+.footer-name:is(:hover, :focus-visible) .site-wordmark :is(linearGradient, lineargradient) stop:nth-child(3) {
+  stop-color: #e8a56f;
+}
+
+.site-name:is(:hover, :focus-visible) .site-wordmark :is(linearGradient, lineargradient) stop:last-child,
+.footer-name:is(:hover, :focus-visible) .site-wordmark :is(linearGradient, lineargradient) stop:last-child {
+  stop-color: #8a3215;
+}
