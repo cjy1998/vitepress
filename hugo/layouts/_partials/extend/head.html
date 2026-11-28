@@ -1,0 +1,28 @@
+{{- with resources.Get "css/site.css" }}
+  {{- $css := . }}
+  {{- if hugo.IsProduction }}{{ $css = . | minify | fingerprint }}{{ end }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ with $css.Data.Integrity }} integrity="{{ . }}"{{ end }}>
+{{- end }}
+<script>
+  (() => {
+    const copper = ['#7c2d12', '#c96b38', '#e8a56f', '#8a3215'];
+    const setup = () => {
+      document.querySelectorAll('.site-name.has-wordmark').forEach((brand) => {
+        const gradient = brand.querySelector('#dts-ink');
+        if (!gradient || gradient.dataset.ready) return;
+        gradient.dataset.ready = 'true';
+        const stops = [...gradient.querySelectorAll('stop')];
+        const paint = (colors) => stops.forEach((stop, index) => {
+          stop.setAttribute('stop-color', colors[index] || colors[colors.length - 1]);
+        });
+        paint(Array(stops.length).fill('transparent'));
+        brand.addEventListener('pointerenter', () => paint(copper));
+        brand.addEventListener('pointerleave', () => paint(Array(stops.length).fill('transparent')));
+        brand.addEventListener('focus', () => paint(copper));
+        brand.addEventListener('blur', () => paint(Array(stops.length).fill('transparent')));
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+    else setup();
+  })();
+</script>

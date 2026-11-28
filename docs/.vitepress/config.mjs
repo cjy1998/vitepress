@@ -284,6 +284,10 @@ export default defineConfig({
           items: [
             { text: "微服务入门", link: "/server/java/springcloud/base.md" },
             { text: "DDD 架构", link: "/server/java/springcloud/ddd.md" },
+            {
+              text: "Nacos + OpenFeign",
+              link: "/server/java/springcloud/nacos-openfeign.md",
+            },
           ],
         },
       ],
