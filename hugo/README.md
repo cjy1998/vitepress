@@ -1,6 +1,6 @@
 # Hugo + Icy 博客
 
-原 VitePress 站点保留在 `docs/`，Hugo 版本位于本目录。当前主题严格使用 `hugo-theme-icy`，不使用 PaperMod 兼容样式。文章内容按原 `docs/` 平铺迁入 `content/posts/`，原目录中的 Markdown 文件不会被自动同步。
+原 VitePress 站点保留在 `docs/`，Hugo 版本位于本目录。当前主题严格使用 `hugo-theme-icy`，不使用 PaperMod 兼容样式。文章内容按原 `docs/` 的目录分类迁入 `content/posts/` 对应子目录；原目录中的 Markdown 文件不会被自动同步，新增文章需放到对应分类目录下。
 
 ## 环境要求
 
@@ -25,7 +25,7 @@ hugo --source hugo --minify --cleanDestinationDir
 
 ## 新增文章
 
-在 `hugo/content/posts/` 下创建 Markdown 文件，并填写标题：
+按 `docs/` 的分类，在 `hugo/content/posts/` 对应子目录下创建 Markdown 文件，并填写标题。例如网关文章放在 `content/posts/server/java/springcloud/gateway.md`：
 
 ```toml
 +++
@@ -38,7 +38,7 @@ tags = ["标签"]
 +++
 ```
 
-顶部菜单在 `hugo.toml` 中维护。顶部手写艺术字使用 `assets/dts-wordmark.svg`，鼠标悬停时显示与头像一致的铜色渐变；首页作者区使用 `assets/avatar.png`，昵称和座右铭在 `hugo.toml` 的 `params.home` / `params.author` 中修改。文章目录统一只显示二级标题，长标题自动换行；当前版本已按原文章目录自动生成标签，`/tags/` 为标签索引页。原 VitePress 的 `api-examples.md`、`markdown-examples.md` 是模板示例页，旧首页 hero 与 5 个卡片导航也不再迁移；文章内自定义组件已改为 Hugo 可用的链接，详见 `CUSTOM_COMPONENTS.md`。无需登录、数据库或常驻服务器，部署继续使用 GitHub Pages。
+顶部菜单在 `hugo.toml` 中维护。顶部手写艺术字使用 `assets/dts-wordmark.svg`，鼠标悬停时显示与头像一致的铜色渐变；首页作者区使用 `assets/avatar.png`，昵称和座右铭在 `hugo.toml` 的 `params.home` / `params.author` 中修改。文章目录统一只显示二级标题，长标题自动换行；当前版本已按原文章目录自动生成标签，`/tags/` 为标签索引页。分类目录中的 `index.md` 若同时作为目录页和正文存在，需改名为 `_index.md`；旧平铺 URL 通过 front matter 的 `aliases` 保持可访问。原 VitePress 的 `api-examples.md`、`markdown-examples.md` 是模板示例页，旧首页 hero 与 5 个卡片导航也不再迁移；文章内自定义组件已改为 Hugo 可用的链接，详见 `CUSTOM_COMPONENTS.md`。无需登录、数据库或常驻服务器，部署继续使用 GitHub Pages。
 
 ## 部署
 
