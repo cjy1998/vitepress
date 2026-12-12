@@ -111,13 +111,13 @@ export class DIStudent {
 - @Module 装饰器来描述模块
 - 模块中有 4 大属性：imports,providers,controllers,exports
 
-![yuque_mind (1).jpeg](/images/remote/388c5a2bc5be.jpg)
+![yuque_mind (1).jpeg](https://img.cjy.cc.cd/blog/remote/388c5a2bc5be.jpg)
 
 # MVC
 
 MVC 是一种软件架构模式。
 
-![yuque_mind (1).jpeg](/images/remote/4c663a04ef87.jpg)
+![yuque_mind (1).jpeg](https://img.cjy.cc.cd/blog/remote/4c663a04ef87.jpg)
 
 # DTO 和 DAO
 
@@ -154,7 +154,7 @@ knex,prisma,sequelize,typeorm
 
 # Nestjs 核心概念
 
-![yuque_mind (1).jpeg](/images/remote/eed5116bcfd6.jpg)
+![yuque_mind (1).jpeg](https://img.cjy.cc.cd/blog/remote/eed5116bcfd6.jpg)
 
 | Nest 概念           | 作用                       |
 | ------------------- | -------------------------- |
@@ -169,11 +169,11 @@ knex,prisma,sequelize,typeorm
 
 # 接口服务
 
-![yuque_mind (1).jpeg](/images/remote/2fc2eba8ddbb.jpg)
+![yuque_mind (1).jpeg](https://img.cjy.cc.cd/blog/remote/2fc2eba8ddbb.jpg)
 
 # 生命周期
 
-![yuque_mind (2).jpeg](/images/remote/fe52173555c1.jpg)
+![yuque_mind (2).jpeg](https://img.cjy.cc.cd/blog/remote/fe52173555c1.jpg)
 
 # 多环境配置
 
@@ -285,10 +285,10 @@ pino 和 nestjs 集成官方案例
 
 ## 前端权限控制
 
-![image (4).png](/images/remote/f2ddda616071.jpg)
+![image (4).png](https://img.cjy.cc.cd/blog/remote/f2ddda616071.jpg)
 
 ## 后端权限
 
-![image (5).png](/images/remote/6918c8abdc90.jpg)
+![image (5).png](https://img.cjy.cc.cd/blog/remote/6918c8abdc90.jpg)
 
-![image (6).png](/images/remote/6466629d91f9.jpg)
+![image (6).png](https://img.cjy.cc.cd/blog/remote/6466629d91f9.jpg)

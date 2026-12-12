@@ -14,7 +14,7 @@ tags = ["React", "Next.js"]
 
 ### 1.定义路由处理程序
 
-![image-20241125112424904](/images/remote/ce4a099540b3.png)
+![image-20241125112424904](https://img.cjy.cc.cd/blog/remote/ce4a099540b3.png)
 
 该文件必须在`app`目录下，可以在`app`嵌套的文件夹下，但是`page.tsx`和`route.ts`不能在同一层级。
 
@@ -34,7 +34,7 @@ export async function GET() {
 
 浏览器访问 `http://localhost:3000/api/posts`	
 
-![image-20241125113954957](/images/remote/9a6e8f183572.png)
+![image-20241125113954957](https://img.cjy.cc.cd/blog/remote/9a6e8f183572.png)
 
 #### 1.2 支持方法
 
@@ -132,15 +132,15 @@ export async function GET() {
 
 开发模式下，并不会被缓存，每次刷新会改变
 
-![chrome_wQlSSToRDp](/images/remote/8164a1ac0639.gif)
+![chrome_wQlSSToRDp](https://img.cjy.cc.cd/blog/remote/8164a1ac0639.gif)
 
 部署生产版本并运行，`npm run build && npm run start`
 
-![chrome_Bv0vJRtNt7](/images/remote/72dddeb6d2c1.gif)
+![chrome_Bv0vJRtNt7](https://img.cjy.cc.cd/blog/remote/72dddeb6d2c1.gif)
 
 实现方式：
 
-![image-20241125141458619](/images/remote/9097dda11623.png)
+![image-20241125141458619](https://img.cjy.cc.cd/blog/remote/9097dda11623.png)
 
 根据输出的结果，你会发现 `/api/time` 是静态的，也就是被预渲染为静态的内容，换言之，`/api/time` 的返回结果其实在构建的时候就已经确定了，而不是在第一次请求的时候才确定。
 
@@ -445,9 +445,9 @@ export const config = {
 
 在这个例子中，我们通过 `config.matcher`设置中间件生效的路径，在 `middleware`函数中设置中间件的逻辑，作用是将 `/blog`、`/blog/xxx`、`/blog/xxx/xxx` 这样的的地址统一重定向到 `/`，效果如下：
 
-![chrome_2A8MEA6AGx](/images/remote/c26ac3f73f73.gif)
+![chrome_2A8MEA6AGx](https://img.cjy.cc.cd/blog/remote/c26ac3f73f73.gif)
 
-![image-20241126110951544](/images/remote/72fb4f905a65.png)
+![image-20241126110951544](https://img.cjy.cc.cd/blog/remote/72fb4f905a65.png)
 
 ### 设置匹配路径
 

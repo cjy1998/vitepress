@@ -11,7 +11,7 @@ tags = ["后端", "数据库", "Prisma"]
 
 # Prisma 详细使用
 
-![image.png](/images/remote/229400982582.jpg)
+![image.png](https://img.cjy.cc.cd/blog/remote/229400982582.jpg)
 
 ### 基本使用
 
@@ -136,7 +136,7 @@ prisma client 有两个生成器:
    }
    ```
 
-   ![image 1.png](/images/remote/28b07d1696e3.jpg)
+   ![image 1.png](https://img.cjy.cc.cd/blog/remote/28b07d1696e3.jpg)
 
    ```tsx
    model Comment {
@@ -896,7 +896,7 @@ export { Prisma, prisma };
           });
           ```
 
-          ![image 2.png](/images/remote/b8f4500d07dc.jpg)
+          ![image 2.png](https://img.cjy.cc.cd/blog/remote/b8f4500d07dc.jpg)
 
           ```tsx
           /**

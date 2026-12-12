@@ -90,4 +90,4 @@ jobs:
 
 [GitHub Marketplace: tools to improve your workflow](https://github.com/marketplace)
 
-![image.png](/images/remote/2a4d48d63a9e.jpg)
+![image.png](https://img.cjy.cc.cd/blog/remote/2a4d48d63a9e.jpg)

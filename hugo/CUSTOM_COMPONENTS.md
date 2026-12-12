@@ -16,5 +16,5 @@
 ## 保留说明
 
 - 文章围栏代码块中的 `<script>`、`<iframe>`、`<template>`、`<div>` 等是技术示例，Hugo 会转义为 `&lt;...`，不会作为真实 HTML 执行，因此不改写。
-- 原 VitePress 首页 hero、5 个 `<Card>` 快捷入口，以及 `api-examples.md`、`markdown-examples.md` 模板示例页未迁入 Hugo；Hugo 首页由 Icy 主题和 `hugo.toml` 的 `params.home` 生成。文章路径按 `docs/` 分类重组后，旧平铺 URL 全部通过 `aliases` 跳转到新地址。
+- 原 VitePress 首页 hero、5 个 `<Card>` 快捷入口，以及 `api-examples.md`、`markdown-examples.md` 模板示例页未迁入 Hugo；Hugo 首页由 Icy 主题和 `hugo.toml` 的 `params.home` 生成。旧工程已删除，文章仅在 `hugo/content/posts/` 维护。现有 `aliases` 主要兼容 Hugo 重组前的 `/posts/...` 平铺路径，不代表所有 VitePress 旧 URL 都有重定向。
 - `hugo.toml` 已关闭 `markup.goldmark.renderer.unsafe`，避免正文注入未知裸标签。

@@ -28,7 +28,7 @@ openssl rand -base64 32
 
 ##### 在Vercel 上添加密钥
 
-![image-20241105152427613](/images/remote/18a741c8c814.png)
+![image-20241105152427613](https://img.cjy.cc.cd/blog/remote/18a741c8c814.png)
 
 #### 3.在根目录创建`auth.config.ts`
 

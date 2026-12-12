@@ -10,11 +10,11 @@ tags = ["CSS"]
 
 # 网格布局
 
-![](/images/remote/27bcbe58352a.jpg)
+![](https://img.cjy.cc.cd/blog/remote/27bcbe58352a.jpg)
 
 ## Grid Container（容器）
 
-![](/images/remote/391c95108fcd.jpg)
+![](https://img.cjy.cc.cd/blog/remote/391c95108fcd.jpg)
 
 ### 1. 定义网格
 
@@ -116,7 +116,7 @@ grid-template-areas 用来**通过命名区域的方式定义网格布局**，�
 - 第二行：左侧 nav，右侧 main
 - 第三行：footer 占满整行
 
-![](/images/remote/eab3c1db7421.jpg)
+![](https://img.cjy.cc.cd/blog/remote/eab3c1db7421.jpg)
 
 💡 注意点
 
@@ -128,7 +128,7 @@ grid-template-areas 用来**通过命名区域的方式定义网格布局**，�
 grid-template-areas: "header header" "nav main" "footer .";
 ```
 
-![](/images/remote/ef5630cdc930.jpg) 3. 一个区域必须是 **矩形**。 下述代码为错误示例：
+![](https://img.cjy.cc.cd/blog/remote/ef5630cdc930.jpg) 3. 一个区域必须是 **矩形**。 下述代码为错误示例：
 
 ```css
 grid-template-areas: "header header" "header main" "footer .";
@@ -304,7 +304,7 @@ gap: 5px 10px;
 </div>
 ```
 
-![](/images/remote/29be8087554d.jpg)
+![](https://img.cjy.cc.cd/blog/remote/29be8087554d.jpg)
 
 #### `grid-auto-flow`
 
@@ -354,13 +354,13 @@ gap: 5px 10px;
 </html>
 ```
 
-![](/images/remote/2bd290509332.jpg)
+![](https://img.cjy.cc.cd/blog/remote/2bd290509332.jpg)
 
     2. column：先填充列，再换列。
 
 `grid-auto-flow: column;`
 
-![](/images/remote/b9c14972644f.jpg)
+![](https://img.cjy.cc.cd/blog/remote/b9c14972644f.jpg)
 
     3. row dense / column dense：表示紧凑模式，尽量把空隙填满。
 
@@ -387,14 +387,14 @@ gap: 5px 10px;
 </div>
 ```
 
-![](/images/remote/de5d6b9b8442.jpg)  
+![](https://img.cjy.cc.cd/blog/remote/de5d6b9b8442.jpg)\
 grid-auto-flow:row dense，则不会有空隙。 **后面元素会“往前挤”，避免空隙 ，`dense` 模式牺牲了“顺序”，但更节省空间。 浏览器会尝试“回头补洞”**
 
-![](/images/remote/71336a631825.jpg)
+![](https://img.cjy.cc.cd/blog/remote/71336a631825.jpg)
 
 ## Grid Item（项目）
 
-![](/images/remote/853e23ec9a06.jpg)
+![](https://img.cjy.cc.cd/blog/remote/853e23ec9a06.jpg)
 
 ### grid-column-start 等
 
@@ -456,7 +456,7 @@ grid-column-start:
 </html>
 ```
 
-![](/images/remote/e7980d6cb88f.jpg)
+![](https://img.cjy.cc.cd/blog/remote/e7980d6cb88f.jpg)
 
 表示 item3 这个元素区域是从第一条竖线到第三条竖线
 
@@ -516,7 +516,7 @@ grid-template-columns: 1fr 2fr 1fr;
 grid-template-rows: 2fr 1fr;
 ```
 
-![](/images/remote/a0ab717a74c2.jpg)
+![](https://img.cjy.cc.cd/blog/remote/a0ab717a74c2.jpg)
 
 上述表示把列的剩余空间分为 5 份，第 2 列占 2 份，把行的剩余空间分为 3 份，第 1 行占两份。
 
@@ -625,7 +625,7 @@ grid-template-columns: minmax(150px, 1fr);
 
 ```
 
-![](/images/remote/ea99b6403d9a.jpg)
+![](https://img.cjy.cc.cd/blog/remote/ea99b6403d9a.jpg)
 
 ## 实战案例
 

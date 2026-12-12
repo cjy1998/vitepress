@@ -191,7 +191,7 @@ CI/CD 极大地提高了软件开发的效率和质量，缩短了开发周期�
   sudo systemctl status jenkins
   ```
 
-  ![Jenkins状态](/Snipaste_2024-10-28_16-03-38.png)
+  ![Jenkins状态](https://img.cjy.cc.cd/blog/Snipaste_2024-10-28_16-03-38.png)
 
 - 访问 Jenkins
 
@@ -207,7 +207,7 @@ CI/CD 极大地提高了软件开发的效率和质量，缩短了开发周期�
   sudo cat /var/lib/jenkins/secrets/initialAdminPassword
   ```
 
-  ![解锁密钥](/Snipaste_2024-10-28_16-02-42.png)
+  ![解锁密钥](https://img.cjy.cc.cd/blog/Snipaste_2024-10-28_16-02-42.png)
 
 - 安装插件，因为是第一次安装不熟悉，所以选择推荐安装。
 
@@ -217,7 +217,7 @@ CI/CD 极大地提高了软件开发的效率和质量，缩短了开发周期�
 
 - 配置 Github 仓库地址，Github 账户私钥，以及分支匹配规则。
 
-![配置Github仓库地址](/Snipaste_2024-10-28_16-18-29.png)
+![配置Github仓库地址](https://img.cjy.cc.cd/blog/Snipaste_2024-10-28_16-18-29.png)
 
 - 配置 Github 仓库地址，选择 SSH。
 
@@ -263,7 +263,7 @@ CI/CD 极大地提高了软件开发的效率和质量，缩短了开发周期�
 
 - 点击 Credentials 的 Add 按钮，将私钥添加进去。打开后选择 Kind 为 SSH,id 和 description，username 自行填写。最后添加 Private Key，Private Key 就是我们生成的私钥。
 
-  ![SSH](/Snipaste_2024-10-28_16-47-01.png)
+  ![SSH](https://img.cjy.cc.cd/blog/Snipaste_2024-10-28_16-47-01.png)
 
 - 点击 Credentials 的 Add 按钮，将私钥添加进去。打开后选择 Kind 为 SSH,id 和 description，username 自行填写。最后添加 Private Key，Private Key 就是我们生成的私钥。
 

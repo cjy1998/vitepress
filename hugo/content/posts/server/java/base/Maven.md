@@ -1,3 +1,13 @@
++++
+aliases = ["/server/java/base/Maven.html", "/server/java/base/Maven/"]
+title = "Maven"
+date = "2026-11-24"
+original = false
+copyright = false
+hiddenInHomeList = false
+tags = ["后端", "Java", "Maven"]
++++
+
 # Maven
 
 > 基础知识待补充。本文先记录一次完整的实战：单体项目改造为 Maven 多模块工程。

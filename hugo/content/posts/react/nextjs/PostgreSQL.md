@@ -40,16 +40,16 @@ tags = ["React", "Next.js"]
 
 ### 2.登录Vercel创建项目
 
-![image-20241107154218648](/images/remote/068e563e0a86.png)
+![image-20241107154218648](https://img.cjy.cc.cd/blog/remote/068e563e0a86.png)
 
-![image-20241107154314974](/images/remote/bce0cd9eb8b8.png)
+![image-20241107154314974](https://img.cjy.cc.cd/blog/remote/bce0cd9eb8b8.png)
 
 ### 3.设置数据库
 
 - 从项目仪表板中选择刚才新建的项目→ **Storage** →  **Create Database** → **Postgres** → **Continue**
 -  在`.env.local` 选项卡下复制密钥粘贴到项目的`.env`文件中。
 
-![image-20241107155519745](/images/remote/5c9c3f39a4bb.png)
+![image-20241107155519745](https://img.cjy.cc.cd/blog/remote/5c9c3f39a4bb.png)
 
 - 安装`@vercel/postgres`
 
@@ -128,7 +128,7 @@ tags = ["React", "Next.js"]
 
 - 重新启动项目访问`http://localhost:3000/init-database`，显示 **创建成功** 就可以了。可以在`vercel`查看创建的表。
 
-![image-20241107164538312](/images/remote/714b15601cf3.png)
+![image-20241107164538312](https://img.cjy.cc.cd/blog/remote/714b15601cf3.png)
 
 ### 4.配置`NextAuth.js`实现登录
 
@@ -165,7 +165,7 @@ AUTH_SECRET=密钥
 
 还需要在`Vercel`中配置环境变量，保证可以在生产环境使用。
 
-![image-20241111110954286](/images/remote/2132a2c045f9.png)
+![image-20241111110954286](https://img.cjy.cc.cd/blog/remote/2132a2c045f9.png)
 
 在根目录新建`auth.config.ts`文件
 

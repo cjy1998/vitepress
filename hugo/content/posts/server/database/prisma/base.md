@@ -72,11 +72,11 @@ datasource db {
 
 `url`则是数据库连接地址，可以在.env 中进行修改
 
-![image-20241125163209658](/images/remote/d9ddb9278d0a.png)
+![image-20241125163209658](https://img.cjy.cc.cd/blog/remote/d9ddb9278d0a.png)
 
 其他参数：
 
-![image-20241125164246802](/images/remote/c51db3ee5228.png)
+![image-20241125164246802](https://img.cjy.cc.cd/blog/remote/c51db3ee5228.png)
 
 测试是否可以连接成功
 
@@ -143,9 +143,9 @@ npx prisma migrate dev --name init
 1. 它为此次迁移创建一个新的 SQL 迁移文件。
 2. 它针对数据库运行 SQL 迁移文件。
 
-![image-20241125170039014](/images/remote/d002c20f45de.png)
+![image-20241125170039014](https://img.cjy.cc.cd/blog/remote/d002c20f45de.png)
 
-![image-20241125170142736](/images/remote/ac955ef02279.png)
+![image-20241125170142736](https://img.cjy.cc.cd/blog/remote/ac955ef02279.png)
 
 ## 增删改查操作
 
@@ -406,7 +406,7 @@ model Post {
 
 ## 一图搞懂 Prisma 在应用中所处位置
 
-![image-20241126152037553](/images/remote/da386bdd5a63.png)
+![image-20241126152037553](https://img.cjy.cc.cd/blog/remote/da386bdd5a63.png)
 
 ## 在项目中集成 Prisma
 
@@ -456,7 +456,7 @@ model Post {
 - **不适合生产环境**：
   - 它不会生成迁移文件，因此不适合生产环境的数据库管理。
 
-![image-20241126170636488](/images/remote/1bfb1b0dbd8f.png)
+![image-20241126170636488](https://img.cjy.cc.cd/blog/remote/1bfb1b0dbd8f.png)
 
 5. 运行`npx prisma studio`命令可以打开一个数据库视图，新增一条数据。
 
@@ -537,7 +537,7 @@ model Post {
 
    运行`npx prisma db push`命令，注意：此命令会导致数据会丢失
 
-   ![image-20241127152858518](/images/remote/df7d3edc5e87.png)
+   ![image-20241127152858518](https://img.cjy.cc.cd/blog/remote/df7d3edc5e87.png)
 
 10. 详情页面根据`slug`查询详情
 

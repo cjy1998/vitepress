@@ -1,25 +1,47 @@
-# 个人博客
-欢迎来到我的个人博客仓库！
-## 一、简介
-这个博客是使用 VitePress 和 GitHub Pages 搭建而成，旨在记录我的学习历程和日常知识积累。
-## 二、博客目的
-分享学习心得和技术见解，与他人共同成长。
-作为知识整理的平台，方便自己随时回顾和查找。
-建立个人的技术品牌，展示自己的能力和兴趣。
-## 三、技术栈
-前端框架：VitePress，一个基于 Vue 的静态网站生成器，具有快速开发、简洁的语法和优秀的性能。
-托管平台：GitHub Pages，提供免费的静态网站托管服务，易于部署和维护。
-## 四、内容分类
-技术学习：包括编程语言（如 JavaScript、Python、Java 等）、框架和库（如 Vue、React、Django 等）、数据库（如 MySQL、MongoDB 等）的学习笔记和实践经验。
-项目经验：记录自己参与的项目，包括项目背景、技术选型、实现过程和总结反思。
-日常思考：分享对生活、工作和学习的感悟，以及对行业趋势和技术发展的看法。
-## 五、如何使用
-浏览博客
-直接访问我的博客网址：https://cjy.cc.cd
-贡献和反馈
-如果你发现文章中的错误或有改进的建议，欢迎通过 GitHub 的 Issues 或 Pull Requests 提出。
-如果你有相关的学习经验或知识分享，也可以通过上述方式与我交流。
-## 六、联系方式
-如果你有任何问题或想要交流，可以通过以下方式联系我：
-电子邮箱：1404340013@qq.com
-感谢你的访问和关注，希望我的博客能为你带来一些帮助和启发！
+# DeepThinkSpace
+
+个人技术博客，使用 Hugo + Icy 主题构建，通过 GitHub Pages 发布。文章图片存储在 Cloudflare R2，使用 `https://img.cjy.cc.cd` 分发。
+
+博客地址：`https://cjy.cc.cd/`
+
+## 本地预览
+
+安装 Hugo Extended v0.158.0（与 CI 一致），在仓库根目录运行：
+
+```bash
+hugo server --source hugo
+```
+
+浏览器打开 `http://localhost:1313`。无需 Node.js、pnpm 或 npm 安装步骤。
+
+## 构建与部署
+
+```bash
+hugo --source hugo --minify --cleanDestinationDir
+```
+
+输出目录为 `hugo/public/`。推送到 `main` 后，`.github/workflows/deploy-hugo.yml` 自动构建并发布到 GitHub Pages。
+
+## 目录
+
+- `hugo/content/posts/`：文章与分类页，是博客内容的唯一来源。
+- `hugo/hugo.toml`：站点、菜单、作者与主题配置。
+- `hugo/assets/`：头像、品牌字标和自定义样式。
+- `hugo/static/`：GitHub Pages 域名配置等必要静态资源。
+- `hugo/themes/icy/`：随仓库维护的主题，包含图标和 favicon。
+- `hugo/REMOTE_IMAGES.md`：图片迁移记录。
+- `hugo/R2_IMAGES.json`：已迁移图片的对象键、大小和 SHA-256 校验清单。
+
+## 图片
+
+文章直接引用 R2 公共地址，例如：
+
+```markdown
+![网格布局](https://img.cjy.cc.cd/blog/remote/27bcbe58352a.jpg)
+```
+
+存储桶为 `blog-images`。已迁移图片的本地副本不再参与构建；主题保留 R2 URL，不会重新下载并打包这些图片。上传凭据仅用于本机上传工具，不放入文章、主题或仓库。
+
+图片采用长期缓存，更新图片时使用新文件名或新对象键。更多写作和上传说明见 [Hugo 使用说明](hugo/README.md)。
+
+联系方式：`1404340013@qq.com`。

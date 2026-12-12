@@ -8,7 +8,7 @@ hiddenInHomeList = false
 tags = ["AI"]
 +++
 
-![image.png](/images/remote/860965364af9.jpg)
+![image.png](https://img.cjy.cc.cd/blog/remote/860965364af9.jpg)
 
 ## 项目初始化
 
@@ -133,11 +133,11 @@ AIMessage {
 }
 ```
 
-![image.png](/images/remote/4438f18ef225.jpg)
+![image.png](https://img.cjy.cc.cd/blog/remote/4438f18ef225.jpg)
 
 ## Message
 
-![image.png](/images/remote/51b4d02dc198.jpg)
+![image.png](https://img.cjy.cc.cd/blog/remote/51b4d02dc198.jpg)
 
 ### SystemMessage vs HumanMessage vs AIMessage
 
@@ -197,7 +197,7 @@ const messages = [
 
    聊天模型其实并不会记住之前的消息，需要在每次对话中传递完整的消息列表。
 
-   ![image.png](/images/remote/7f844b318e13.jpg)
+   ![image.png](https://img.cjy.cc.cd/blog/remote/7f844b318e13.jpg)
 
    [示例代码](https://github.com/cjy1998/agent-practice/blob/master/langchain/src/section2/multi-turn.ts)
 
@@ -557,7 +557,7 @@ export default async function main() {
 | strict 模式 | ✅ 支持                                 | ✅ 支持                 | ❌ 不支持                               |
 | 模型兼容性  | 仅 GPT-4o+                              | 大多数兼容 API ✅       | 较广泛                                  |
 
-![image.png](/images/remote/72c0868b89d7.jpg)
+![image.png](https://img.cjy.cc.cd/blog/remote/72c0868b89d7.jpg)
 
 ## Tools
 
@@ -565,7 +565,7 @@ export default async function main() {
 
 `Function Calling` 是一种让模型调用函数的机制，通过定义函数的 `schema` 让模型知道何时以及如何调用函数。将大语言模型从单纯的文本生成器转变为行动协调中枢。模型不再局限于文本输出，而是能够触发真实世界的操作——例如查询天气、检索数据库、调用API等。
 
-![67a33cfc435247ada028395922bd132b.jpg](/images/remote/d2eb983412a2.jpg)
+![67a33cfc435247ada028395922bd132b.jpg](https://img.cjy.cc.cd/blog/remote/d2eb983412a2.jpg)
 
 ### 简单的工具调用
 

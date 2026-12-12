@@ -37,7 +37,7 @@
   {{- if not (in (slice "http" "https") $u.Scheme) }}
     {{- errorf "%s: unsupported URL scheme in %q %s" .label $src $where }}
   {{- end }}
-  {{- if eq $kind "image" }}
+  {{- if and (eq $kind "image") (not (strings.HasPrefix $src "https://img.cjy.cc.cd/")) }}
     {{- with try (resources.GetRemote $src) }}
       {{- /* GetRemote returns nothing, without an error, for a 404. */}}
       {{- with .Err }}

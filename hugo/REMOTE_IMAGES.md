@@ -1,10 +1,12 @@
-# 外链图片本地化映射
+# 图片迁移记录
 
-已将 Hugo 文章中的远程图片抓取到 `static/images/remote/` 并替换正文引用。文件名按原 URL 的 SHA-256 前 12 位生成，扩展名按实际文件内容校正。
+文章图片现存储于 Cloudflare R2 的 `blog-images` 桶。下表保留最初抓取时的来源与旧路径，文件名按原 URL 的 SHA-256 前 12 位生成，扩展名按实际内容校正；这些旧本地副本已从仓库移除。
 
-共 98 个远程 URL，5829408 字节。
+原外链共 98 个 URL、5829408 字节。下表旧路径 `/images/remote/<文件名>` 对应的新地址为 `https://img.cjy.cc.cd/blog/remote/<文件名>`。其中未被正文引用的图片也保存在 R2，便于日后取用。
 
-| 原 URL | 本地路径 | 大小 |
+`R2_IMAGES.json` 另记录全部 113 个已移出 `static/` 的图片，包括旧站本地图片；删除前已逐个通过 R2 API 回读，核对字节内容的 SHA-256。清单的 `source` 是删除前的路径，不是当前仍存在的文件。
+
+| 原 URL | 旧本地路径 | 大小 |
 | --- | --- | ---: |
 | `https://imgbed.cj.abrdns.com/file/1779775339088_image.png` | `/images/remote/860965364af9.jpg` | 86402 |
 | `https://imgbed.cj.abrdns.com/file/1779775724897_image.png` | `/images/remote/4438f18ef225.jpg` | 55607 |

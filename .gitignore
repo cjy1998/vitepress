@@ -23,5 +23,3 @@ package-lock.json
 yarn.lock
 
 **/.obsidian
-**/.vitepress/cache
-**/.vitepress/dist

@@ -47,13 +47,13 @@ nest g res [name]  --no-spec  不生成测试文件，可以传递 --no-spec 标
 
 <!-- 这是一张图片，ocr 内容为：PS E:\NESTJS\DAY1> NEST G RES US S USERS -NO-SPEC ? WHAT TRANSPORT LAYER DO YOU USE? (USE ARROW KEYS) REST API GRAPHQL (CODE FIRST) GRAPHQL (SCHEMA FIRST)  MICROSERVICE (NON-HTTP) WEBSOCKETS -->
 
-![](/images/remote/4b74bdeb1abf.png)
+![](https://img.cjy.cc.cd/blog/remote/4b74bdeb1abf.png)
 
 通过该命令可以生成所有 NestJS 构建块（模块、服务、控制器类），实体类、DTO 类以及测试 (.spec) 文件。并且会自动把生成的模块导入 app.module.ts 中。
 
 <!-- 这是一张图片，ocr 内容为：USERS DTO TS CREATE-USER.DTO.TS U TS UPDATE-USER.DTO.TS U ENTITIES TS USER.ENTITY.TS U USERS.CONTROLLER.TS U USERS.MODULE.TS USERS.SERVICE.TS -->
 
-![](/images/remote/2395d0700248.png)
+![](https://img.cjy.cc.cd/blog/remote/2395d0700248.png)
 
 生成完毕，启动项目。访问可以看到页面上会出现“This action returns all user”，这时证明已经成功生成。默认情况下不绑定到任何特定的 ORM（或数据源），所有方法都将包含占位符，允许你使用特定于项目的数据源填充它。
 
@@ -178,7 +178,7 @@ export class CreateUserDto {
 
 <!-- 这是一张图片，ocr 内容为：发送 POST LYUSERS 设置 后置操作 前置操作 COOKIES HEADERS BODY PARAMS AUTH GRAPHQL FORM-DATA BINARY JSON X-WWW-FORM-URLENCODED XML MSGPAO NONE RAW "USERNAME":"张三", "AGE":"12", "EMAIL":"123456@GG.COM", "PHONE":"245" 控制台 COOKIE BODY 实际请求 HEADER 14MS 115B 400 Q RAWPREVIEWVISUALIZE PRETTY JSON UTF8 1234 "MESSAGE":[ "AGE MUST BE A NUMBER CONFORMING TO THE SPECIFIED CONSTRAINTS" ], "ERROR": "BAD REQUEST", "STATUSCODE":400 9 了 -->
 
-![](/images/remote/d5bb73dd25e8.png)
+![](https://img.cjy.cc.cd/blog/remote/d5bb73dd25e8.png)
 
 参数过滤
 
@@ -197,7 +197,7 @@ bootstrap();
 
 <!-- 这是一张图片，ocr 内容为：LUSERS 发送 POST 后置操作 前置操作 设置 BODY AUTH COOKIES HEADERS PARAMS X-WWW-FORM-URLENCODED GRAPHQL FORM-DATA BINARY MSGPA JSON XML RAW NONE 1 2 "USERNAME":"张三", 3 'AGE":12, 4 "EMAIL":"123456@QQ.COM", 56 "PHONE":"24545" 实际请求 控制台 COOKIE HEADER 7 BODY 201 10MS 54B RAWPREVIEWVISUALIZE JSON PRETTY UTF8 "USERNAME":"张三", 2 "AGE":12, 3 4 "EMAIL": "123456@GQ.COM" 5 了 -->
 
-![](/images/remote/0d456eb0f285.png)
+![](https://img.cjy.cc.cd/blog/remote/0d456eb0f285.png)
 
 ## 控制器（controller）
 
@@ -280,13 +280,13 @@ export class UsersController {
 
 <!-- 这是一张图片，ocr 内容为：[NESTFACTORY] STARTING NEST 2023/07/31 19:18:31 [NEST] LOG 3836 APPLICATION. [INSTANCELOADER] [NEST] E DEPENDENCIES INITIALIZED +25MS LOG APPMODULE 2023/07/31 19:18:31 3836 2023/07/31 19:18:31 USERSMODULE DE LE DEPENDENCIES INITIALIZED +1MS [NEST] 3836 [INSTANCELOADER] LOG APPCONTROLLER {/}: +42MS - 2023/07/31 19:18:31 [ROUTESRESOLVER] [NEST]3836 LOG [ROUTEREXPLORER] MAPPED {/, GET} ROUTE +7MS [NEST] 3836 - 2023/07/31 19:18:31 LOG USERSCONTROLLER {/USERS}: +1MS 3836  - 2023/07/31 19:18:31 [NEST] LOG ROUTESRESOLVER MAPPED {/USERS, POST} ROUTE +1MS LOG [NEST] [ROUTEREXPLORER 3836 2023/07/31 19:18:31 MAPPED {/USERS/ALL, GET} ROUTE +LMS 3836 2023/07/31 19:18:31 [NEST] LOG [ROUTEREXPLORER [NEST] 3836 - 2023/07/31 19:18:31 LOG MAPPEA 1/USERS/:LA, GEL; ROUTE +2MS [ROUTEREXPLORER] {/USERS/:ID, PATCH} ROUTE +1MS 2023/07/31 19:18:31 NEST] 3836 [ROUTEREXPLORER] LOG MAPPED {/USERS/:ID, DELETE] ROUTE +2MS 19:18:31 MAPPED [NEST] LOG [ROUTEREXPLORER] 3836 - 2023/07/31 1 2023/07/31 19:18:31 NEST APPLICATION SUCCESSFULLY STARTED +6MS ICATION [NEST] LOG 3836 NESTAPP -->
 
-![](/images/remote/cf86d5b270d3.png)
+![](https://img.cjy.cc.cd/blog/remote/cf86d5b270d3.png)
 
 使用浏览器访问，可以看到接口调用成功。
 
 <!-- 这是一张图片，ocr 内容为：LOCALHOST:3000/USERS/ALL [HALO主题]SAK... 公司 在云端意逍遥 在线翻译有道 THIS ACTION ON RETURNS ALL USERS -->
 
-![](/images/remote/f3d4a036d599.png)
+![](https://img.cjy.cc.cd/blog/remote/f3d4a036d599.png)
 
 ### 获取请求对象
 
@@ -335,7 +335,7 @@ export class UsersController {
 
 <!-- 这是一张图片，ocr 内容为：名称 预览 X 标头 启动器 响应 时间 COOKIE USERS 常规 141.327CE5C7JS 请求网址:HTTP://LOCALHOST:3000/USERS 请求方法:GET 状态代码: 200  OK 远程地址:[::11:3000 引荐来源网址政策:STRICT-ORIGIN-WHEN-CROSS-ORIGIN 查看源代码 响应标头 CACHE-CONTROL: NONE CONNECTION:KEEP-ALIVE CONTENT-LENGTH:29 CONTENT-TYPE: TEXT/HTML; CHARSET-UTF-8 DATE: MON, 31 JUL 2023 12:01:45 GMT ETAG:W/"1D-10F75C9A9LKZ14HQ8VKQUJBYZH8" KEEP-ALIVE:TIMEOUT5 X-POWERED-BY: EXPRESS -->
 
-![](/images/remote/01d87ece349e.png)
+![](https://img.cjy.cc.cd/blog/remote/01d87ece349e.png)
 
 ### 重定向
 
@@ -353,7 +353,7 @@ export class UsersController {
 
 <!-- 这是一张图片，ocr 内容为：标头 启动器 时间 预览 响应 名称 目 USERS 常规 目 BAIDU.COM 请求网址:HTTP://LOCALHOST:3000/USERS 目 WWW.BAIDU.COM 请求方法:GET NEWFANYI-DAOCEA8F7E.PNG 状态代码: 301 MOVED PERMANENTLY NEWXUESHUICON-A5314D5C83.PNG 远程地址:[::1]:3000 INIT-C52228535A.CSS 引荐来源网址政策:STRICT-ORIGIN-WHEN-CRD JQUERY-1-EDB203C114.10.2.JS -->
 
-![](/images/remote/66035a2cd80c.png)
+![](https://img.cjy.cc.cd/blog/remote/66035a2cd80c.png)
 
 #### 动态重定向
 
@@ -377,7 +377,7 @@ export class UsersController {
 
 <!-- 这是一张图片，ocr 内容为：类型 名称 状态 启动器 目USERS?NAMEBAIDU 其他 DOCUMENT/重定向 301 目 BAIDU.COM DOCUMENT/重定向 LOCALHOST:3000/USERS?NAME... 302 目 BAIDU.COM/ DOCUMENT 200 WWW.BAICLU.COM -->
 
-![](/images/remote/40fdd878790d.png)
+![](https://img.cjy.cc.cd/blog/remote/40fdd878790d.png)
 
 ### 路由参数
 
@@ -519,11 +519,11 @@ export class UsersController {
 
 <!-- 这是一张图片，ocr 内容为：发送 保存 POST LISERS 前置操作 设置 后置操作 PARAMS BODY COOKIES HEADERS 个个 AUTH GRAPHQL BINARY X-WWW-FORM-URLENCODED ISON FORM-DATA XML MSGPACK NONE RAW 台格式化 123 "USERNAME":"李四", "EMAIL":"15465465879", 4 "AGE":43534 5 实际请求 COOKIE 控制台 BODY HEADER 201 42MS 12B 团 Q RAWPREVIEW VISUALIZE HTML PRETTY UTF8 1 创建成功 -->
 
-![](/images/remote/21e53b74aac3.png)
+![](https://img.cjy.cc.cd/blog/remote/21e53b74aac3.png)
 
 <!-- 这是一张图片，ocr 内容为：TO/USERS 发送 GET 设置 后置操作 前置操作 BODY COOKIES HEADERS PARAMS AUTH QUERY参数 参数名 参数值 添加参数 控制台 实际请求 HEADER 7 BODY COOKIE 113 B 200 17 MS A RAWPREVIEWVISUALIZE PRETTY JSON UTF8 123 "李四", "USERNAME"" 4 "EMAIL":"15465465879", 5 "AGE":43534 6 7 "张三", 8 "USERNAME "EMAIL": "15465465879", 9 10 "AGE":43534 11 12 -->
 
-![](/images/remote/f9e18af84d1e.png)
+![](https://img.cjy.cc.cd/blog/remote/f9e18af84d1e.png)
 
 ### 作用域
 
@@ -593,7 +593,7 @@ GraphQL 查询语言的灵活性和强大功能使得客户端可以精确地获
 
 ### 自定义提供者
 
-![yuque_mind.jpeg](/images/remote/4d97d714812e.jpg)
+![yuque_mind.jpeg](https://img.cjy.cc.cd/blog/remote/4d97d714812e.jpg)
 
 - Module 里声明了 Service 和 Controller 的提供者，告诉 IOC 容器如何实例化它们。
 - Service 是处理业务逻辑和数据操作的类。这些类被标记为 @Injectable()，表示它们可以被 IOC 容器管理。
@@ -620,15 +620,15 @@ const mockUsersService = {
 export class UsersModule {}
 ```
 
-![image (1).png](/images/remote/a0524dcdbf49.jpg)
+![image (1).png](https://img.cjy.cc.cd/blog/remote/a0524dcdbf49.jpg)
 
 在 mudules 文件中创建一个模拟 service,并使用 useValue 进行绑定。这是 userService 会解析为 mockUsersService。
 
 这时使用 get 请求调用 findAll 方法，会报错。这可以证明 mockUsersService 已经完全替换了原来 UsersService。
 
-![image (2).png](/images/remote/08111c051291.jpg)
+![image (2).png](https://img.cjy.cc.cd/blog/remote/08111c051291.jpg)
 
-![image (3).png](/images/remote/df867e186272.jpg)
+![image (3).png](https://img.cjy.cc.cd/blog/remote/df867e186272.jpg)
 
 #### 非基于类的提供者令牌
 

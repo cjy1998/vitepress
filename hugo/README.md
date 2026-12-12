@@ -1,10 +1,10 @@
 # Hugo + Icy 博客
 
-原 VitePress 站点保留在 `docs/`，Hugo 版本位于本目录。当前主题严格使用 `hugo-theme-icy`，不使用 PaperMod 兼容样式。文章内容按原 `docs/` 的目录分类迁入 `content/posts/` 对应子目录；原目录中的 Markdown 文件不会被自动同步，新增文章需放到对应分类目录下。
+本仓库仅维护 Hugo 站点。旧 VitePress 工程已移除，`content/posts/` 是文章内容的唯一来源。主题使用内置的 `hugo-theme-icy`，新增文章放在对应分类目录下。以下命令均在仓库根目录运行。
 
 ## 环境要求
 
-- Hugo v0.158.0 或更高版本
+- Hugo Extended v0.158.0（与 CI 一致）
 - 主题 Icy（已内置在 `themes/icy`，无需子模块）
 
 ## 本地运行
@@ -25,7 +25,7 @@ hugo --source hugo --minify --cleanDestinationDir
 
 ## 新增文章
 
-按 `docs/` 的分类，在 `hugo/content/posts/` 对应子目录下创建 Markdown 文件，并填写标题。例如网关文章放在 `content/posts/server/java/springcloud/gateway.md`：
+按现有分类，在 `hugo/content/posts/` 对应子目录下创建 Markdown 文件，并填写标题。例如网关文章放在 `hugo/content/posts/server/java/springcloud/gateway.md`：
 
 ```toml
 +++
@@ -42,9 +42,28 @@ tags = ["标签"]
 
 ## 部署
 
-仓库根目录的 `.github/workflows/deploy-hugo.yml` 是正式的 Hugo 构建和 GitHub Pages 发布流程，已监听 `main` 分支；`.github/workflows/deploy.yml` 为旧 VitePress 部署配置，已停用，仅保留作历史参考。注意：`hugo/` 与两个工作流文件当前仍是本地未跟踪/已修改状态，需要由你提交并推送到 `main` 后，CI 才会看到它们。
+仓库根目录的 `.github/workflows/deploy-hugo.yml` 是唯一的博客部署流程，监听 `main` 分支并支持手动触发。提交并推送改动后，CI 构建 `hugo/`，将 `hugo/public/` 发布到 GitHub Pages。构建产物与缓存不提交。
 
-文章外链图片已抓取到 `static/images/remote/`，正文统一改成本地 `/images/remote/...` 引用；`REMOTE_IMAGES.md` 记录原 URL 与本地文件的对应关系。代码块里的示例图片 URL 保持原样，不作为文章图片抓取。
+## 图片上传与引用
+
+文章图片使用 Cloudflare R2 的 `blog-images` 存储桶，公共域名为 `https://img.cjy.cc.cd`。已迁移原图从仓库移除；`REMOTE_IMAGES.md` 保留来源追溯，`R2_IMAGES.json` 记录对象键、字节数及 SHA-256，便于回读核验。代码块中的示例图片 URL 保持原样。
+
+本机已授权 Wrangler 时，可以用当前已验证的 Wrangler 3 上传：
+
+```bash
+pnpm dlx wrangler@3 r2 object put blog-images/blog/新文件名.png \
+  --file /本机路径/图片.png \
+  --content-type image/png \
+  --cache-control "public, max-age=31536000, immutable"
+```
+
+Wrangler 是可选上传工具，不是 Hugo 构建依赖。图片格式变化时同步调整 `--content-type`。长期缓存的图片更新时使用新对象键，然后在文章中引用完整地址：
+
+```markdown
+![图片说明](https://img.cjy.cc.cd/blog/新文件名.png)
+```
+
+不要把令牌或上传密钥写入仓库。Icy 的媒体解析模板会直接保留该域名的图片 URL，避免构建时将图片重新下载到站点。头像、品牌字标、favicon 和主题图标继续由 Hugo 本地提供；字体沿用主题的系统字体配置，已移除无引用的旧 VitePress 字体文件。
 
 主题源码：`https://github.com/DejavuMoe/hugo-theme-icy`
 

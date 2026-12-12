@@ -289,13 +289,13 @@ app/
 
    **借助路由组，即便在同一层级，也可以创建不同的布局：**
 
-   ![image-20241124223635145](/images/remote/e7a21f659d02.png)
+   ![image-20241124223635145](https://img.cjy.cc.cd/blog/remote/e7a21f659d02.png)
 
    在这个例子中，`/account` 、`/cart`、`/checkout` 都在同一层级。但是 `/account`和 `/cart`使用的是 `/app/(shop)/layout.js`布局和`app/layout.js`布局，`/checkout`使用的是 `app/layout.js`
 
 3. 创建多个根布局
 
-   ![image-20241124223733217](/images/remote/bec53c179eb4.png)
+   ![image-20241124223733217](https://img.cjy.cc.cd/blog/remote/bec53c179eb4.png)
 
    创建多个根布局，你需要删除掉 `app/layout.js` 文件，然后在每组都创建一个 `layout.js`文件。创建的时候要注意，因为是根布局，所以要有 `<html>` 和 `<body>` 标签。
 
@@ -361,7 +361,7 @@ export default function DashboardLayout({
 }
 ```
 
-![image-20241101163521857](/images/remote/ac8745e69179.png)
+![image-20241101163521857](https://img.cjy.cc.cd/blog/remote/ac8745e69179.png)
 
 **插槽不是路由片段，并且不会影响 URL 结构。**例如：在`@notifications`文件夹下新建`archived\page.tsx`
 
@@ -396,7 +396,7 @@ export default function Notifications() {
 }
 ```
 
-![](/images/remote/7b3f01a681ba.gif)
+![](https://img.cjy.cc.cd/blog/remote/7b3f01a681ba.gif)
 
 可以看出文件结构是`complex-dashboard/@notifications/archived/page.tsx`，但是 URL 为`/complex-dashboard/archived`
 
@@ -417,7 +417,7 @@ complex-dashboard
       └─ page.tsx
 ```
 
-![chrome_jPTahR5XSI](/images/remote/4c7d4f3acb93.gif)
+![chrome_jPTahR5XSI](https://img.cjy.cc.cd/blog/remote/4c7d4f3acb93.gif)
 
 
 
@@ -439,7 +439,7 @@ complex-dashboard
       └─ page.tsx
 ```
 
-![chrome_JLrcr8Y89H](/images/remote/43018529aac6.gif)
+![chrome_JLrcr8Y89H](https://img.cjy.cc.cd/blog/remote/43018529aac6.gif)
 
 default.js 文件的作用就是在初始加载或整页重新加载期间呈现为不匹配插槽的回退。
 
@@ -525,17 +525,17 @@ export default InterceptedF2;
 
 #### 8.2 效果展示
 
-![image-20241125100953466](/images/remote/b9837b09b428.png)
+![image-20241125100953466](https://img.cjy.cc.cd/blog/remote/b9837b09b428.png)
 
 点击任意一张图片
 
-![image-20241125101048027](/images/remote/4ec5cd20f644.png)
+![image-20241125101048027](https://img.cjy.cc.cd/blog/remote/4ec5cd20f644.png)
 
 此时页面弹出了一层 Modal，Modal 中展示了该图片的具体内容。如果你想要查看其他图片，点击右上角的关闭按钮，关掉 Modal 即可继续浏览。值得注意的是，此时路由地址也发生了变化，它变成了这张图片的具体地址。如果你喜欢这张图片，直接复制当前的地址分享给朋友即可。
 
 而当你的朋友打开时，其实不需要再以 Modal 的形式展现，直接展示这张图片的具体内容即可。现在刷新下该页面，你会发现页面的样式不同了：
 
-![image-20241125101351346](/images/remote/fdbe0034c948.png)
+![image-20241125101351346](https://img.cjy.cc.cd/blog/remote/fdbe0034c948.png)
 
 在这个样式里没有 Modal，就是展示这张图片的内容。
 
@@ -661,7 +661,7 @@ export default async function DashboardPage(props) {
 
 **其关键在于 `page.tsx`导出了一个 async 函数** `loading.tsx` 的实现原理是将 `page.tsx`和下面的 children 用 `<Suspense>` 包裹。因为`page.tsx`导出一个 async 函数，Suspense 得以捕获数据加载的 promise，借此实现了 loading 组件的关闭。
 
-![image-20241122160247544](/images/remote/d7c6c954020f.png)
+![image-20241122160247544](https://img.cjy.cc.cd/blog/remote/d7c6c954020f.png)
 
 **实现`loading`效果还可以借助 React 的[use](/posts/react/nextjs/note/#react-中的-use-函数)函数**
 
@@ -684,13 +684,13 @@ export default function Page() {
 
 如果同一文件夹既有 `layout.js` 又有 `template.js` 又有 `loading.js` ，那它们的层级关系是怎样呢？
 
-![image-20241122161435185](/images/remote/852eeb6bd142.png)
+![image-20241122161435185](https://img.cjy.cc.cd/blog/remote/852eeb6bd142.png)
 
 ## error.tsx
 
 它借助了React中的[Error Boundary(错误边界)](/posts/react/nextjs/note/#react-的-error-boundary功能)，就是给 page.js 和 children 包了一层 `ErrorBoundary`。
 
-![image-20241122165742141](/images/remote/ee0ac484fa70.png)
+![image-20241122165742141](https://img.cjy.cc.cd/blog/remote/ee0ac484fa70.png)
 
 错误可以分为两类：
 

@@ -68,7 +68,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 ## 2. 基本概念
 
 认识场景Scene、相机Camera、渲染器Renderer三个基本概念。
-![threejs基本概念](/threejs/threejs01.png)
+![threejs基本概念](https://img.cjy.cc.cd/blog/threejs/threejs01.png)
 
 ### 2.1 场景`Scene`
 场景是所有物体、光源、辅助器等对象的容器，相当于一个空间，所有物体、光源、辅助器等对象都需要添加到场景中，才能进行渲染。
